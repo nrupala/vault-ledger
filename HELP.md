@@ -12,9 +12,19 @@ Data is stored in your browser's IndexedDB. Clearing your browser data/cache wil
 ## Support
 For technical issues, please refer to the [SUPPORT.md](./SUPPORT.md) file.
 
+### Data Export Formats — ⚠️ exports are plaintext
+
+You can export a vault's items as **JSON**, **CSV** or **plain text (.txt)** from the sidebar.
+Exports contain your **decrypted** data in plaintext — that is what makes them portable, and it
+means an export file is exactly as sensitive as the data itself. Store exports somewhere you
+trust (for example an encrypted drive) and delete them when you no longer need them.
+
 ### Data Import Formats
 
-Vault Ledger supports importing data in JSON and CSV formats.
+Vault Ledger supports importing data in **JSON**, **CSV**, **plain text (.txt / .md)** and
+**iCalendar (.ics)** formats from the sidebar's import menu. Plain-text imports create one note
+per non-empty line; .ics imports create one task per calendar event. The Ledger tab also has its
+own CSV import for expenses (see the CSV format below).
 
 #### CSV Format
 The first row must be a header. Supported columns:
