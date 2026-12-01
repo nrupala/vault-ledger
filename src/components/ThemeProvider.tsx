@@ -20,6 +20,11 @@ const initialState: ThemeProviderState = {
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
+/**
+ * Provides the current theme through context: initialises from local
+ * storage or the given default, applies the selected theme class to the
+ * document root, and persists changes made through setTheme.
+ */
 export function ThemeProvider({
   children,
   defaultTheme = 'system',

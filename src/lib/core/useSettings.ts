@@ -8,6 +8,12 @@ const DEFAULT_SETTINGS: Omit<VaultSettings, 'id'> = {
   archiveAfterDays: 30
 };
 
+/**
+ * Hook for a vault's settings: loads them from the database or seeds the
+ * defaults on first use, persists partial updates, and provides a
+ * retention purge that trims item history older than the configured
+ * retention period.
+ */
 export function useSettings(vaultId: string | undefined) {
   const [settings, setSettings] = useState<VaultSettings | null>(null);
 

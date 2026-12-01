@@ -2,6 +2,11 @@ const { app, BrowserWindow } = require('electron');
 const path = require('path');
 const isDev = require('electron-is-dev');
 
+/**
+ * Creates the main Electron BrowserWindow (1200x800, sandboxed preload,
+ * context isolation, no menu bar) and loads the Vite dev server in
+ * development or the built dist/index.html in production.
+ */
 function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 1200,

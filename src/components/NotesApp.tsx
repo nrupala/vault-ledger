@@ -12,6 +12,11 @@ interface NotePayload {
   content: string;
 }
 
+/**
+ * Notes view for a vault: creates and edits markdown notes with tags and
+ * tag suggestions, file attachments and a preview mode, and responds to
+ * vault-export events.
+ */
 export function NotesApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, allTags, createItem, updateItem, deleteItem, exportData } = useItems(vaultId, encryptionKey);
   const [isCreating, setIsCreating] = useState(false);

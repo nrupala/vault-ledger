@@ -3,6 +3,11 @@ import { useItems, type DecryptedItem } from '@/lib/core';
 import { BarChart3, TrendingUp, Award, Zap, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+/**
+ * Analytics view for a vault: loads decrypted items, aggregates expense
+ * credits and debits into income, expenses, net, needs/wants totals and
+ * categories exceeding 30% of spend, and renders the summary cards.
+ */
 export function AnalyticsApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items } = useItems(vaultId, encryptionKey);
 
