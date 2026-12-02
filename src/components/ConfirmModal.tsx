@@ -11,6 +11,11 @@ interface ConfirmModalProps {
   onCancel: () => void;
 }
 
+/**
+ * Reusable confirmation dialog: renders an animated modal with title,
+ * message and cancel/confirm actions when open, uses a destructive style
+ * variant for irreversible actions, and closes on backdrop click or cancel.
+ */
 export function ConfirmModal({
   isOpen,
   title,

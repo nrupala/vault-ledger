@@ -5,6 +5,11 @@ interface TagSuggestionsProps {
   onClose: () => void;
 }
 
+/**
+ * Dropdown of up to five existing tags matching the current query;
+ * selecting one calls onSelect then onClose, and nothing is rendered
+ * when no tag matches.
+ */
 export function TagSuggestions({ query, allTags, onSelect, onClose }: TagSuggestionsProps) {
   const filtered = allTags.filter(t => t.toLowerCase().includes(query.toLowerCase())).slice(0, 5);
 

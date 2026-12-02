@@ -17,6 +17,12 @@ export interface DecryptedItem<T = any> {
   payload: T; // The actual structured content depending on `type`
 }
 
+/**
+ * Hook for a vault's items: loads and decrypts them from IndexedDB, and
+ * provides create, update (with re-encryption and history capped at five
+ * entries), delete, export and import operations, plus the derived list
+ * of all tags in use.
+ */
 export function useItems(activeVaultId: string | undefined, key: CryptoKey | null) {
   const [items, setItems] = useState<DecryptedItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);

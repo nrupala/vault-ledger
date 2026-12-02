@@ -22,6 +22,12 @@ export interface VaultState {
 
 const VaultContext = createContext<VaultState | undefined>(undefined);
 
+/**
+ * Provides vault state through context: tracks the active vault,
+ * encryption key, lock state and vault list, and implements create,
+ * unlock, lock and password-verified delete using salted key derivation
+ * and a verification challenge.
+ */
 export function VaultProvider({ children }: { children: ReactNode }) {
   const [activeVault, setActiveVault] = useState<Vault | null>(null);
   const [encryptionKey, setEncryptionKey] = useState<CryptoKey | null>(null);

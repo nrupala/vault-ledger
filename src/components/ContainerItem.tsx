@@ -18,6 +18,12 @@ interface ContainerItemProps {
   onDelete: (id: string) => Promise<void>;
 }
 
+/**
+ * Wrapper for a single vault item: renders its children with a menu for
+ * editing, copying and sharing, supports inline editing of title, content,
+ * priority and attachments, and forwards saves and deletions to the
+ * parent callbacks.
+ */
 export function ContainerItem({ item, children, onUpdate, onDelete }: ContainerItemProps) {
   const [showMenu, setShowMenu] = useState(false);
   const [isEditing, setIsEditing] = useState(false);

@@ -1,6 +1,12 @@
 import { Shield, Github, Heart, Lock, Mic, ArrowLeftRight, History, Trash2, Calendar } from 'lucide-react';
 import { useVault, useSettings } from '@/lib/core';
 
+/**
+ * About and settings page for Vault Ledger: presents the security model,
+ * voice entry, portability and retention information, and lets the user
+ * adjust the active vault's history limit, retention days and
+ * auto-archive setting via useSettings.
+ */
 export function AboutApp() {
   const { activeVault } = useVault();
   const { settings, updateSettings } = useSettings(activeVault?.id);

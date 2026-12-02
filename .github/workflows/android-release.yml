@@ -19,30 +19,33 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64, familyci-win]
+    defaults:
+      run:
+        shell: C:\PROGRA~1\Git\bin\bash.exe -e {0}
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Verify tag matches package.json version (standard)
         if: github.ref_type == 'tag'
         run: |
-          TAG_VER="${{GITHUB_REF_NAME#apk-v}}"; TAG_VER="${{TAG_VER#v}}"
+          TAG_VER="${GITHUB_REF_NAME#apk-v}"; TAG_VER="${TAG_VER#v}"
           PKG_VER="$(node -p "require(\"./package.json\").version")"
           if [ "$TAG_VER" != "$PKG_VER" ]; then
-            echo "::error::Tag ${{GITHUB_REF_NAME}} (=${{TAG_VER}}) does not match package.json version ${{PKG_VER}}."
+            echo "::error::Tag ${GITHUB_REF_NAME} (=${TAG_VER}) does not match package.json version ${PKG_VER}."
             exit 1
           fi
-          echo "version guard OK: ${{PKG_VER}}"
+          echo "version guard OK: ${PKG_VER}"
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
 
       - name: Setup JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: 'zulu'
           java-version: '21'
@@ -67,7 +70,7 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: vault-ledger-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
@@ -84,8 +87,8 @@ jobs:
       - name: Build Android App Bundle (release)
         env:
           VAULT_KEYSTORE_FILE: ${{ runner.temp }}/vault-release.p12
-          VAULT_KEYSTORE_PASSWORD: <redacted>
-          VAULT_KEY_PASSWORD: <redacted>
+          VAULT_KEYSTORE_PASSWORD: ${{ secrets.VAULT_KEYSTORE_PASSWORD }}
+          VAULT_KEY_PASSWORD: ${{ secrets.VAULT_KEY_PASSWORD }}
           VAULT_KEY_ALIAS: vault
         run: |
           cd android
@@ -105,14 +108,14 @@ jobs:
           fi
 
       - name: Upload AAB
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: vault-ledger-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           name: vault-ledger ${{ github.ref_name }}

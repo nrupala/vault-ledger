@@ -27,6 +27,12 @@ interface AppShellProps {
   onTabChange: (tab: ActiveTab) => void;
 }
 
+/**
+ * Application shell layout: renders sidebar navigation, theme selection,
+ * vault locking and import controls around the active tab's content, wires
+ * voice commands to item creation, and imports files in JSON, text, ICS
+ * and CSV formats via useItems.
+ */
 export function AppShell({ children, activeTab, onTabChange }: AppShellProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { theme, setTheme } = useTheme();

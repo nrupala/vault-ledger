@@ -8,6 +8,12 @@ export interface Recommendation {
   priority: 'low' | 'medium' | 'high';
 }
 
+/**
+ * Derives advisory recommendations from decrypted vault items, flagging
+ * wants above 40% of spending, more than three overdue tasks, habits with
+ * low consecutive-day counts, combined burnout and habit conflicts, and
+ * vaults holding over 100 items.
+ */
 export function deriveRecommendations(items: DecryptedItem[]): Recommendation[] {
   const recommendations: Recommendation[] = [];
 

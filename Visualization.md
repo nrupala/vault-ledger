@@ -14,6 +14,7 @@ graph TD
     Shell --> Tasks[TasksApp]
     Shell --> Habits[HabitsApp]
     Shell --> Calendar[CalendarApp]
+    Shell --> Ledger[LedgerApp]
     Shell --> Analytics[AnalyticsApp]
     Shell --> About[AboutApp]
 ```
@@ -45,6 +46,8 @@ sequenceDiagram
 | `useItems` | Core CRUD operations. Handles encryption *before* writing to DB. |
 | `AppShell` | Responsive layout wrapper with Sidebar/BottomNav logic. |
 | `ContainerItem` | Generic UI wrapper for all vault items (Notes/Tasks/Habits). |
+| `LedgerApp` | Finance tab: expense/income items, CSV import (papaparse) and needs-vs-wants views. |
+| `useSettings` / `useVoiceCommands` / `intelligence.ts` | Per-vault retention & history settings; voice-command parsing; on-device recommendations derived from decrypted items. |
 | `crypto.ts` | Stateless wrapper for the Web Crypto API. |
 | `db.ts` | Dexie.js schema definition and database initialization. |
 
