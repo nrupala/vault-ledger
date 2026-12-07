@@ -63,7 +63,7 @@ Vault Ledger operates on a **Local-Only** data persistence model:
 ## 🌐 Surfaces, network and permissions (complete inventory)
 
 - **Backend / API endpoints:** none. The app has no server, no HTTP routes and makes no network calls with your content.
-- **Network requests the app itself makes:** loading the Inter typeface from Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) when the web build loads. That request carries standard network information (such as your IP address) and no vault content. The service worker precaches the app's own static files for offline use.
+- **Network requests the app itself makes:** none. The Inter typeface is self-hosted — the font files are bundled with the app (`public/fonts/`) and loaded locally, so no font or other app resource is fetched from a server at runtime. The service worker precaches the app's own static files for offline use.
 - **Outbound links (opened only when you click):** the project's GitHub page, GitHub Sponsors, and Buy Me a Coffee, from the lock screen and the About tab.
 - **Voice input (optional, off until you tap the microphone):** uses your browser / operating system's speech-recognition service (`SpeechRecognition` / `webkitSpeechRecognition`), which processes audio under that provider's own policy; the returned text is parsed on your device into a task, note, expense or habit.
 - **Sharing:** the per-item Share action uses the Web Share API (`navigator.share`) with that item's title and content, only when you invoke it.
